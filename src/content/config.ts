@@ -25,7 +25,7 @@ const reports = defineCollection({
       heroCredit: z
         .object({
           author: z.string(),
-          authorUrl: z.string().url(),
+          authorUrl: z.string().url().optional(),
           source: z.string(),
           sourceUrl: z.string().url(),
         })

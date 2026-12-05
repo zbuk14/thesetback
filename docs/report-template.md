@@ -62,6 +62,8 @@ Plain prose with `##` section headings (the shell numbers them 01, 02 and so on)
 
 The Supply Scorecard renders above the prose automatically when the report has `proFormaData` (or a `scorecard` block). Do not put it in the body in that case. A report that sets neither (R-02) gets no automatic scorecard, and puts `<SourcedScorecard scorecard={[...]} />` in the body where it belongs. There is no calculator in Part 1.
 
+`SourcedScorecard` rows take `id`, `metric`, `value`, `source`, `source_url`. A parenthetical in `value` ("2,376 (−9% yr/yr)") renders as a second line under the figure. Use `detail` for a longer qualifier. Leave `vintage` off every row to drop that column (R-03). `valueLabel` renames the value column header. `GapChart` takes `decimals` (default 1) and moves its labels side by side when the zoning segment is a sliver. In `heroCredit`, `authorUrl` is optional: without it the photographer's name is plain text.
+
 The last two elements of the body are the call to Part 2. A rule, then one italic paragraph with the link inside it. The shell styles that pair as a call-to-action card:
 
 ```md

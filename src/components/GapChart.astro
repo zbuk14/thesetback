@@ -14,6 +14,8 @@ interface Props {
   /** Append the zoning-package return to reachLabel. */
   showReachValue?: boolean;
   caption?: string;
+  /** Decimal places in the percentages. */
+  decimals?: number;
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   reachLabel = 'Everything zoning reform can do',
   showReachValue = false,
   caption = 'Grant every reform at once and the building still does not work.',
+  decimals = 1,
 } = Astro.props;
 
 const totalRange = needs - earns;
@@ -32,9 +35,12 @@ const reachFraction = (reach - earns) / totalRange;
 const shortFraction = 1 - reachFraction;
 
 function pct(v: number) {
-  return `${(v * 100).toFixed(1)}%`;
+  return `${(v * 100).toFixed(decimals)}%`;
 }
 
+// A sliver of a segment cannot hold its own label: the labels sit side by side
+// instead of under their segments.
+const narrow = reachFraction < 0.12;
 const reachText = showReachValue ? `${reachLabel} ${pct(reach)}` : reachLabel;
 ---
 
@@ -53,7 +59,7 @@ const reachText = showReachValue ? `${reachLabel} ${pct(reach)}` : reachLabel;
     <div class="gap-chart__segment gap-chart__segment--short" style={`flex-basis: ${shortFraction * 100}%`} />
   </div>
 
-  <div class="gap-chart__labels">
+  <div class:list={['gap-chart__labels', { 'gap-chart__labels--narrow': narrow }]}>
     <span class="gap-chart__label gap-chart__label--reach" style={`flex-basis: ${reachFraction * 100}%`}>
       {reachText}
     </span>
@@ -127,6 +133,20 @@ const reachText = showReachValue ? `${reachLabel} ${pct(reach)}` : reachLabel;
 
   .gap-chart__label--reach {
     color: var(--color-accent-deep);
+  }
+
+  .gap-chart__labels--narrow .gap-chart__label {
+    flex-basis: auto !important;
+  }
+
+  .gap-chart__labels--narrow .gap-chart__label--reach {
+    text-align: left;
+    padding-inline: 0 var(--space-4);
+    white-space: nowrap;
+  }
+
+  .gap-chart__labels--narrow .gap-chart__label--short {
+    flex: 1;
   }
 
   @media (max-width: 640px) {

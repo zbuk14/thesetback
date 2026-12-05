@@ -3,16 +3,22 @@ interface ScorecardRow {
   id: string;
   metric: string;
   value: string;
-  vintage: string;
+  /** Text under the value, for a figure with a qualifier that is not a parenthetical. */
+  detail?: string;
+  /** Omit on every row to drop the Vintage column. */
+  vintage?: string;
   source?: string;
   source_url: string;
 }
 
 interface Props {
   scorecard: ScorecardRow[];
+  /** Header of the value column. */
+  valueLabel?: string;
 }
 
-const { scorecard } = Astro.props;
+const { scorecard, valueLabel = 'Value' } = Astro.props;
+const hasVintage = scorecard.some((row) => row.vintage);
 
 // "2,376 (−9%)" renders as "2,376" with "−9%" beneath. A value with no
 // parenthetical renders as a single line.
@@ -37,15 +43,15 @@ function sourceName(row: ScorecardRow) {
   <thead>
     <tr>
       <th scope="col">Metric</th>
-      <th scope="col">Value</th>
-      <th scope="col">Vintage</th>
+      <th scope="col">{valueLabel}</th>
+      {hasVintage && <th scope="col">Vintage</th>}
       <th scope="col">Source</th>
     </tr>
   </thead>
   <tbody>
     {
       scorecard.map((row) => {
-        const { main, change } = splitValue(row.value);
+        const { main, change } = row.detail ? { main: row.value, change: null } : splitValue(row.value);
         return (
           <tr>
             <th scope="row" class="scorecard__metric">
@@ -55,8 +61,9 @@ function sourceName(row: ScorecardRow) {
             <td class="mono scorecard__value">
               <span class="scorecard__main">{main}</span>
               {change && <span class="scorecard__change">{change}</span>}
+              {row.detail && <span class="scorecard__change scorecard__detail">{row.detail}</span>}
             </td>
-            <td class="mono scorecard__vintage">{row.vintage}</td>
+            {hasVintage && <td class="mono scorecard__vintage">{row.vintage}</td>}
             <td class="scorecard__source">
               <a href={row.source_url} target="_blank" rel="noopener noreferrer">
                 {sourceName(row)}
@@ -161,6 +168,15 @@ function sourceName(row: ScorecardRow) {
     color: var(--color-muted);
   }
 
+  /* A longer qualifier wraps inside a fixed width instead of widening the column. */
+  .scorecard__detail {
+    width: 11rem;
+    margin-left: auto;
+    white-space: normal;
+    font-family: var(--font-body);
+    line-height: 1.35;
+  }
+
   table.scorecard td.scorecard__vintage {
     white-space: nowrap;
     font-size: 0.72rem;
@@ -258,7 +274,12 @@ function sourceName(row: ScorecardRow) {
       font-size: 0.72rem;
     }
 
-    table.scorecard td.scorecard__source::before {
+    .scorecard__detail {
+      width: auto;
+      margin-left: var(--space-2);
+    }
+
+    table.scorecard td.scorecard__vintage + td.scorecard__source::before {
       content: '\00b7';
       margin-inline: var(--space-2);
       color: var(--color-muted);

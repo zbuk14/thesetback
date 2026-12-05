@@ -89,7 +89,7 @@ const showTopScorecard = Boolean(sourcedScorecard || scorecard);
               {heroCredit && (
                 <span class="figure-image__credit mono">
                   {heroCaption ? ' · Photo: ' : 'Photo: '}
-                  <a href={heroCredit.authorUrl}>{heroCredit.author}</a>
+                  {heroCredit.authorUrl ? <a href={heroCredit.authorUrl}>{heroCredit.author}</a> : heroCredit.author}
                   {' / '}
                   <a href={heroCredit.sourceUrl}>{heroCredit.source}</a>
                 </span>
