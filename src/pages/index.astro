@@ -19,7 +19,7 @@ const frameworks = [
     tag: 'Regulatory',
     heading: 'The rules won’t allow it',
     body: 'Zoning that forecloses multifamily by default, discretionary review with no fixed clock, and political resistance to density that outlasts any single hearing.',
-    cities: ['Washington, D.C.', 'Los Angeles'],
+    cities: ['Washington, D.C.'],
   },
   {
     tag: 'Capital',
@@ -31,14 +31,20 @@ const frameworks = [
     tag: 'Structural',
     heading: 'The place won’t fit it',
     body: 'Geography, lot geometry, and an existing built form set a hard ceiling on incremental supply that no amount of policy reform alone resolves.',
-    cities: ['San Francisco', 'New York City'],
+    cities: ['New York City'],
+  },
+  {
+    tag: 'Cost-driven',
+    heading: 'The building costs too much.',
+    body: 'Rents are high and people want to live there. A new building still costs more to put up than it is worth when it is finished.',
+    cities: ['Los Angeles', 'San Francisco'],
   },
 ];
 ---
 
 <BaseLayout
   title="The Setback"
-  description="An independent research publication on American housing supply. Every city has a different binding constraint: regulatory, capital, or structural. This is where they're diagnosed and quantified."
+  description="An independent research publication on American housing supply. Every city has a different binding constraint: regulatory, capital, structural, or cost. This is where they're diagnosed and quantified."
 >
   <section class="hero section">
     <div class="container hero__inner">
@@ -53,7 +59,7 @@ const frameworks = [
         Housing scarcity looks like one problem and behaves like several.
         This publication examines American cities one at a time to
         identify the constraint actually binding supply in each
-        (regulatory, capital, or structural), combining policy analysis
+        (regulatory, capital, structural, or cost), combining policy analysis
         with a development model that puts each diagnosis in dollars.
       </p>
 
@@ -70,7 +76,7 @@ const frameworks = [
     <SectionNumeral number="01" />
     <div class="container">
       <p class="eyebrow">The Framework</p>
-      <h2 class="framework__heading">Three ways a city can fail to build</h2>
+      <h2 class="framework__heading">Four ways a city can fail to build</h2>
       <div class="framework__grid">
         {frameworks.map((f) => <FrameworkCard {...f} />)}
       </div>
@@ -177,7 +183,7 @@ const frameworks = [
 
   .framework__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-5);
   }
 

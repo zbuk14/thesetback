@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { entry, numbersHref } = Astro.props;
-const { reportNumber, city, dek, status, constraintTypes } = entry.data;
+const { reportNumber, city, dek, status, constraintTypes, cardDek } = entry.data;
 
 const constraintLabel: Record<string, string> = {
   regulatory: 'Regulatory',
@@ -25,7 +25,7 @@ const constraintLabel: Record<string, string> = {
   <span class="report-row__number mono">{reportNumber}</span>
   <span class="report-row__main">
     <a href={`/reports/${entry.slug}`} class="report-row__city report-row__link">{city}</a>
-    <span class="report-row__dek">{dek}</span>
+    <span class="report-row__dek">{cardDek ?? dek}</span>
     {
       numbersHref && (
         <a

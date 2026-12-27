@@ -160,7 +160,7 @@ export const CITY_DATA: CityPresetData[] = [
     key: 'sf',
     label: 'San Francisco',
     shortLabel: 'SF',
-    constraintTypes: ['structural'],
+    constraintTypes: ['cost'],
     inputs: {
       landCost: pending(4_700_000),
       hardCostPerUnit: pending(315_000),

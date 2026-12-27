@@ -207,8 +207,10 @@ const hasHero = Astro.slots.has('hero');
       padding-block: var(--space-6) var(--space-2);
     }
 
+    /* Long city names wrap on phones instead of running off the screen. */
     .report-hero-type__name {
       font-size: clamp(2.75rem, 16vw, 5rem);
+      white-space: normal;
     }
 
     .report-hero-type__name--title {

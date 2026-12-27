@@ -16,6 +16,8 @@ const reports = defineCollection({
       status: z.enum(['published', 'draft', 'draft-sourced', 'in-progress', 'upcoming']),
       constraintTypes: z.array(constraintTypes).min(1),
       dek: z.string(),
+      // Shorter line for the homepage and index rows, when it differs from dek.
+      cardDek: z.string().optional(),
       author: z.string().optional(),
       publishDate: z.date().optional(),
       dataVintage: z.string().optional(),

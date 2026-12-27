@@ -16,6 +16,8 @@ interface Props {
   caption?: string;
   /** Decimal places in the percentages. */
   decimals?: number;
+  /** Start the bar at 0% and draw the earned return as its own segment. */
+  fromZero?: boolean;
 }
 
 const {
@@ -28,11 +30,14 @@ const {
   showReachValue = false,
   caption = 'Grant every reform at once and the building still does not work.',
   decimals = 1,
+  fromZero = false,
 } = Astro.props;
 
-const totalRange = needs - earns;
+const floor = fromZero ? 0 : earns;
+const totalRange = needs - floor;
+const earnedFraction = (earns - floor) / totalRange;
 const reachFraction = (reach - earns) / totalRange;
-const shortFraction = 1 - reachFraction;
+const shortFraction = 1 - earnedFraction - reachFraction;
 
 function pct(v: number) {
   return `${(v * 100).toFixed(decimals)}%`;
@@ -40,33 +45,52 @@ function pct(v: number) {
 
 // A sliver of a segment cannot hold its own label: the labels sit side by side
 // instead of under their segments.
-const narrow = reachFraction < 0.12;
+const narrow = !fromZero && reachFraction < 0.12;
 const reachText = showReachValue ? `${reachLabel} ${pct(reach)}` : reachLabel;
 ---
 
 <div class="gap-chart" data-reveal>
   <div class="gap-chart__endpoints">
-    <span class="gap-chart__endpoint">{earnsLabel} {pct(earns)}</span>
+    <span class="gap-chart__endpoint">{fromZero ? '0%' : `${earnsLabel} ${pct(earns)}`}</span>
     <span class="gap-chart__endpoint gap-chart__endpoint--right">{needsLabel} {pct(needs)}</span>
   </div>
 
   <div
     class="gap-chart__bar"
     role="img"
-    aria-label={`Bar from ${pct(earns)}, what the building earns, to ${pct(needs)}, what it needs. The segment from ${pct(earns)} to ${pct(reach)} shows everything zoning reform can do. The remaining segment to ${pct(needs)} is still short.`}
+    aria-label={
+      fromZero
+        ? `Bar from 0% to ${pct(needs)}, what the building needs. It earns ${pct(earns)}. ${reachLabel} raises that to ${pct(reach)}. The remaining segment to ${pct(needs)} is still short.`
+        : `Bar from ${pct(earns)}, what the building earns, to ${pct(needs)}, what it needs. The segment from ${pct(earns)} to ${pct(reach)} shows everything zoning reform can do. The remaining segment to ${pct(needs)} is still short.`
+    }
   >
+    {fromZero && <div class="gap-chart__segment gap-chart__segment--earned" style={`flex-basis: ${earnedFraction * 100}%`} />}
     <div class="gap-chart__segment gap-chart__segment--reach" style={`flex-basis: ${reachFraction * 100}%`} />
     <div class="gap-chart__segment gap-chart__segment--short" style={`flex-basis: ${shortFraction * 100}%`} />
   </div>
 
-  <div class:list={['gap-chart__labels', { 'gap-chart__labels--narrow': narrow }]}>
-    <span class="gap-chart__label gap-chart__label--reach" style={`flex-basis: ${reachFraction * 100}%`}>
-      {reachText}
-    </span>
-    <span class="gap-chart__label gap-chart__label--short" style={`flex-basis: ${shortFraction * 100}%`}>
-      Still short
-    </span>
-  </div>
+  {
+    fromZero ? (
+      <div class="gap-chart__labels gap-chart__labels--zero">
+        <span class="gap-chart__pair" style={`flex-basis: ${(earnedFraction + reachFraction) * 100}%`}>
+          <span class="gap-chart__key gap-chart__key--earned">{earnsLabel} {pct(earns)}</span>
+          <span class="gap-chart__key gap-chart__key--reach">{reachText}</span>
+        </span>
+        <span class="gap-chart__key gap-chart__key--short" style={`flex-basis: ${shortFraction * 100}%`}>
+          Still short
+        </span>
+      </div>
+    ) : (
+      <div class:list={['gap-chart__labels', { 'gap-chart__labels--narrow': narrow }]}>
+        <span class="gap-chart__label gap-chart__label--reach" style={`flex-basis: ${reachFraction * 100}%`}>
+          {reachText}
+        </span>
+        <span class="gap-chart__label gap-chart__label--short" style={`flex-basis: ${shortFraction * 100}%`}>
+          Still short
+        </span>
+      </div>
+    )
+  }
 
   <p class="mono gap-chart__caption">{caption}</p>
 </div>
@@ -101,6 +125,10 @@ const reachText = showReachValue ? `${reachLabel} ${pct(reach)}` : reachLabel;
     height: 40px;
     border-radius: 3px;
     overflow: hidden;
+  }
+
+  .gap-chart__segment--earned {
+    background: var(--ink);
   }
 
   .gap-chart__segment--reach {
@@ -160,6 +188,60 @@ const reachText = showReachValue ? `${reachLabel} ${pct(reach)}` : reachLabel;
       flex-basis: auto !important;
       text-align: left;
       padding-inline: 0;
+    }
+  }
+
+  .gap-chart__pair {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .gap-chart__key {
+    font-size: 0.8rem;
+    color: var(--color-text-soft);
+  }
+
+  .gap-chart__key--short {
+    text-align: right;
+  }
+
+  .gap-chart__key::before {
+    content: '';
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.4rem;
+  }
+
+  .gap-chart__key--earned::before {
+    background: var(--ink);
+  }
+
+  .gap-chart__key--reach {
+    color: var(--color-accent-deep);
+  }
+
+  .gap-chart__key--reach::before {
+    background: var(--accent);
+  }
+
+  .gap-chart__key--short::before {
+    border: 1.5px solid var(--ink);
+    box-sizing: border-box;
+  }
+
+  @media (max-width: 640px) {
+    .gap-chart__labels--zero,
+    .gap-chart__pair {
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .gap-chart__pair,
+    .gap-chart__key {
+      flex-basis: auto !important;
+      text-align: left;
     }
   }
 
