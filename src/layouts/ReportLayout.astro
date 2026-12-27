@@ -1,4 +1,5 @@
 ---
+import AuthorName from '../components/AuthorName.astro';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import StatusTag from '../components/StatusTag.astro';
@@ -90,7 +91,7 @@ const hasHero = Astro.slots.has('hero');
 
       <div class="container report-header-dek">
         <p class="standfirst">{dek}</p>
-        {author && <p class="mono report-header-byline">By {author}</p>}
+        {author && <p class="mono report-header-byline">By <AuthorName name={author} /></p>}
       </div>
     </header>
 
