@@ -1,6 +1,6 @@
 ---
 title: Method
-standfirst: How every report's numbers are built.
+standfirst: How every report’s numbers are built.
 ---
 
 Every city report runs on one model. It asks a simple question: if you built a normal apartment building in this city today, would it make money?
@@ -78,6 +78,18 @@ Every model simplifies. Ours are chosen so that each one makes the building look
 - **Sold at today's prices.** We assume buyers keep paying today's cap rate. If prices fall, the result gets worse.
 
 One choice cuts the other way and is worth naming: fees and design costs are calculated on land plus construction. Some models leave land out of that base.
+
+## How each city is measured
+
+Every report in this publication is scored against the same five metrics before any narrative is written. The framework changes by city; the ruler doesn't.
+
+- **M1. Permits issued per 1,000 residents.** Annual pace of new housing authorization relative to population.
+- **M2. Median permit approval time.** Months from application to issuance, entitlement to permit.
+- **M3. Rental vacancy rate.** Slack, or lack of it, in the existing rental stock.
+- **M4. Median rent-to-income ratio.** Cost burden on the households already living there.
+- **M5. Share of land zoned single-family.** How much of the map legally excludes multifamily by default.
+
+Source: U.S. Census Building Permits Survey · HUD · FRED · municipal planning departments
 
 ## The method, city by city
 

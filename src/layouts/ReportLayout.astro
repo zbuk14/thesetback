@@ -139,9 +139,7 @@ const hasHero = Astro.slots.has('hero');
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    font-size: 0.66rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 0.8rem;
     color: var(--color-muted);
   }
 
@@ -154,7 +152,6 @@ const hasHero = Astro.slots.has('hero');
 
   .report-meta-row__sub {
     color: var(--color-muted);
-    letter-spacing: 0.03em;
   }
 
   @media (max-width: 640px) {
@@ -171,21 +168,19 @@ const hasHero = Astro.slots.has('hero');
 
   .report-hero-clip {
     overflow-x: hidden;
-    padding-block: var(--space-6) var(--space-2);
+    padding-block: var(--space-6) var(--space-5);
   }
 
   .report-hero-eyebrow {
     margin: 0 0 var(--space-3);
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 0.8rem;
     color: var(--color-accent-deep);
   }
 
   .report-hero-type__name {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 700;
     font-size: clamp(3.5rem, 3rem + 6vw, 9.5rem);
     line-height: 0.9;
     letter-spacing: -0.02em;
@@ -204,7 +199,7 @@ const hasHero = Astro.slots.has('hero');
 
   @media (max-width: 720px) {
     .report-hero-clip {
-      padding-block: var(--space-6) var(--space-2);
+      padding-block: var(--space-6) var(--space-5);
     }
 
     /* Long city names wrap on phones instead of running off the screen. */
@@ -229,8 +224,7 @@ const hasHero = Astro.slots.has('hero');
 
   .report-header-byline {
     margin-top: var(--space-3);
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
+    font-size: 0.8rem;
     color: var(--color-muted);
   }
 
@@ -244,7 +238,7 @@ const hasHero = Astro.slots.has('hero');
     height: auto;
     max-height: 420px;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: 0;
   }
 
   .report-layout {
@@ -282,7 +276,7 @@ const hasHero = Astro.slots.has('hero');
 
   .report-prose > :global(h2::before) {
     content: '0' counter(section) ' · ';
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.85rem;
     color: var(--color-accent-deep);
     font-weight: 500;
@@ -333,8 +327,8 @@ const hasHero = Astro.slots.has('hero');
   }
 
   .report-prose :global(:is(p, li) a:hover) {
-    color: var(--accent);
-    text-decoration-color: var(--accent);
+    color: var(--color-hover);
+    text-decoration-color: var(--color-hover);
   }
 
   /* Bold in body prose is the body face at 600, inline, with no margin. A
@@ -351,11 +345,13 @@ const hasHero = Astro.slots.has('hero');
 
   .report-prose :global(em) {
     font-family: var(--font-display);
+    font-weight: 600;
     font-style: italic;
   }
 
   .report-prose > :global(h3) {
     font-family: var(--font-display);
+    font-weight: 600;
     font-size: 1.2rem;
     margin-top: var(--space-7);
     margin-bottom: var(--space-4);
@@ -363,10 +359,8 @@ const hasHero = Astro.slots.has('hero');
   }
 
   .report-prose > :global(h4) {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     margin-top: var(--space-6);
     margin-bottom: var(--space-3);
     color: var(--color-muted);
@@ -380,7 +374,7 @@ const hasHero = Astro.slots.has('hero');
     width: 100%;
     margin-bottom: var(--space-6);
     border: 1px solid var(--color-border);
-    border-radius: 4px;
+    border-radius: 0;
     border-collapse: separate;
     border-spacing: 0;
     overflow: hidden;
@@ -402,10 +396,8 @@ const hasHero = Astro.slots.has('hero');
 
   .report-prose :global(th) {
     text-align: left;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    font-family: var(--font-label);
+    font-size: 0.8rem;
     color: var(--color-muted);
     padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--color-border);
@@ -428,7 +420,7 @@ const hasHero = Astro.slots.has('hero');
      figures that line up. Bold rows are totals. */
   .report-prose :global(th[style*='text-align:right']),
   .report-prose :global(td[style*='text-align:right']) {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -450,13 +442,13 @@ const hasHero = Astro.slots.has('hero');
     padding: var(--space-4) var(--space-5);
     background: rgba(58, 107, 126, 0.06);
     border: 1px solid var(--color-border-soft);
-    border-radius: 3px;
+    border-radius: 0;
     overflow-x: auto;
   }
 
   .report-prose :global(blockquote p) {
     margin: 0;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-style: normal;
     font-size: 0.92rem;
     line-height: 1.7;
@@ -504,12 +496,13 @@ const hasHero = Astro.slots.has('hero');
     background: var(--pure-paper);
     border: 1px solid var(--color-border);
     border-left: 3px solid var(--accent);
-    border-radius: 4px;
+    border-radius: 0;
   }
 
   .report-prose :global(hr:last-of-type + p:last-child em) {
     display: block;
     font-family: var(--font-display);
+    font-weight: 600;
     font-style: normal;
     font-size: 1.2rem;
     line-height: 1.35;
@@ -520,9 +513,8 @@ const hasHero = Astro.slots.has('hero');
     display: block;
     width: fit-content;
     margin-top: var(--space-3);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.82rem;
-    letter-spacing: 0.02em;
     color: var(--color-accent-deep);
     text-decoration: none;
   }

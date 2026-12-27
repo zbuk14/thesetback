@@ -2,14 +2,15 @@
 import SetbackMark from './SetbackMark.astro';
 
 const navItems = [
-  { href: '/#framework', label: 'Framework' },
-  { href: '/reports', label: 'City Reports' },
+  { href: '/reports', label: 'Reports' },
+  { href: '/report-card', label: 'Report Card', soon: true },
+  { href: '/calculator', label: 'Calculator' },
   { href: '/method', label: 'Method' },
   { href: '/about', label: 'About' },
-  { href: '/calculator', label: 'Pro Forma' },
 ];
 
-const currentPath = Astro.url.pathname;
+// The built site serves /about/, the dev server /about. Match both.
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
 ---
 
 <header class="masthead">
@@ -29,6 +30,7 @@ const currentPath = Astro.url.pathname;
                 aria-current={currentPath === item.href ? 'page' : undefined}
               >
                 {item.label}
+                {item.soon && <span class="masthead__soon">Soon</span>}
               </a>
             </li>
           ))
@@ -52,7 +54,10 @@ const currentPath = Astro.url.pathname;
       {
         navItems.map((item) => (
           <li>
-            <a href={item.href}>{item.label}</a>
+            <a href={item.href}>
+              {item.label}
+              {item.soon && <span class="masthead__soon">Soon</span>}
+            </a>
           </li>
         ))
       }
@@ -87,7 +92,7 @@ const currentPath = Astro.url.pathname;
   }
 
   .masthead__wordmark {
-    font-family: var(--font-display);
+    font-family: var(--font-wordmark);
     font-size: 1.15rem;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -99,10 +104,8 @@ const currentPath = Astro.url.pathname;
   }
 
   .masthead__nav a {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-family: var(--font-label);
+    font-size: 0.9rem;
     text-decoration: none;
     color: var(--color-text-soft);
     padding-block: var(--space-2);
@@ -111,17 +114,27 @@ const currentPath = Astro.url.pathname;
       border-color var(--duration-fast) var(--ease-standard);
   }
 
-  .masthead__nav a:hover,
   .masthead__nav a[aria-current='page'] {
-    color: var(--color-accent-deep);
-    border-bottom-color: var(--color-accent-deep);
+    color: var(--color-accent);
+    border-bottom-color: currentColor;
+  }
+
+  .masthead__nav a:hover {
+    color: var(--color-hover);
+    border-bottom-color: currentColor;
+  }
+
+  .masthead__soon {
+    margin-left: var(--space-1);
+    font-size: 0.8rem;
+    color: var(--color-accent);
   }
 
   .masthead__menu-btn {
     display: none;
     background: none;
     border: 1px solid var(--color-border);
-    border-radius: 2px;
+    border-radius: 0;
     width: 40px;
     height: 40px;
     align-items: center;
@@ -169,10 +182,8 @@ const currentPath = Astro.url.pathname;
   .mobile-nav a {
     display: block;
     padding: var(--space-3) var(--space-2);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.85rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     text-decoration: none;
     color: var(--color-text);
     border-bottom: 1px solid var(--color-border-soft);
@@ -208,7 +219,7 @@ const currentPath = Astro.url.pathname;
     });
 
     nav?.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).tagName === 'A') {
+      if ((e.target as HTMLElement).closest('a')) {
         nav.setAttribute('data-open', 'false');
         toggle?.setAttribute('aria-expanded', 'false');
       }

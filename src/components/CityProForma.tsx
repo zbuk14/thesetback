@@ -222,7 +222,7 @@ export default function CityProForma() {
         <p className="eyebrow">Pro Forma Calculator</p>
         <h3 className="cpf__title">40-Unit Multifamily, Modeled by City</h3>
         <p className="cpf__subtitle">
-          One hypothetical building, sized and priced to each city's own
+          One hypothetical building, sized and priced to each city’s own
           conditions. Every input carries a source.
         </p>
       </div>

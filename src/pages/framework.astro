@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChartPreviewCard from '../components/ChartPreviewCard.astro';
+
+const frameworks = [
+  {
+    tag: 'Regulatory',
+    heading: 'The rules won’t allow it',
+    body: 'Zoning that forecloses multifamily by default, discretionary review with no fixed clock, and political resistance to density that outlasts any single hearing.',
+    cities: ['Washington, D.C.'],
+  },
+  {
+    tag: 'Capital',
+    heading: 'The money won’t come',
+    body: 'Construction cost exceeds what a lender or equity partner will underwrite against achievable rents. The entitlement isn’t the problem, the return is.',
+    cities: ['Detroit', 'Miami'],
+  },
+  {
+    tag: 'Structural',
+    heading: 'The place won’t fit it',
+    body: 'Geography, lot geometry, and an existing built form set a hard ceiling on incremental supply that no amount of policy reform alone resolves.',
+    cities: ['New York City'],
+  },
+  {
+    tag: 'Cost-driven',
+    heading: 'The building costs too much.',
+    body: 'Rents are high and people want to live there. A new building still costs more to put up than it is worth when it is finished.',
+    cities: ['Los Angeles', 'San Francisco'],
+  },
+];
+---
+
+<BaseLayout
+  title="The Framework"
+  description="Four ways a city can fail to build housing: regulatory, capital, structural, or cost."
+>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">The Framework</p>
+      <h1 class="framework__heading">Four ways a city can fail to build</h1>
+
+      <div class="framework__list">
+        {
+          frameworks.map((f) => (
+            <article class="framework__item">
+              <p class="eyebrow">{f.tag}</p>
+              <h2 class="framework__name">{f.heading}</h2>
+              <p class="framework__body">{f.body}</p>
+              <p class="label">{f.cities.join(' · ')}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="model" class="section">
+    <div class="container">
+      <p class="eyebrow">The Development Model</p>
+      <h2 class="framework__heading">One measure among several</h2>
+      <p class="standfirst framework__lead">
+        Every city report runs the same five-metric scorecard and narrative
+        diagnosis before it reaches a number. This chart is one way of
+        putting a single piece of that diagnosis in dollars, not the whole
+        of it.
+      </p>
+      <div class="framework__chart">
+        <ChartPreviewCard />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .framework__heading {
+    margin-top: var(--space-3);
+    max-width: 24ch;
+  }
+
+  .framework__list {
+    margin-top: var(--space-8);
+    max-width: var(--width-measure);
+  }
+
+  .framework__item {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .framework__name {
+    font-size: var(--text-h3);
+  }
+
+  .framework__body {
+    color: var(--color-text-soft);
+  }
+
+  .framework__lead {
+    margin-top: var(--space-4);
+  }
+
+  .framework__chart {
+    margin-top: var(--space-8);
+    max-width: var(--width-measure);
+  }
+</style>

@@ -5,7 +5,7 @@ import SetbackDivider from '../components/SetbackDivider.astro';
 
 <BaseLayout
   title="About"
-  description="The Setback is an independent research publication diagnosing the binding constraint behind America's housing shortage, city by city."
+  description="The Setback is an independent research publication diagnosing the binding constraint behind America’s housing shortage, city by city."
 >
   <section class="section about-hero">
     <div class="container">
@@ -14,7 +14,7 @@ import SetbackDivider from '../components/SetbackDivider.astro';
       <p class="standfirst">
         The Setback started from a frustration with how the housing debate
         gets flattened. Build more housing, everyone says. True, and yet the
-        reason it isn't happening is different in every city.
+        reason it isn’t happening is different in every city.
       </p>
     </div>
   </section>
@@ -65,12 +65,12 @@ import SetbackDivider from '../components/SetbackDivider.astro';
         <div class="sidebar-card">
           <p class="label sidebar-card__title">The Framework</p>
           <ul class="sidebar-card__list">
-            <li><strong>Regulatory</strong>: the rules won't allow it</li>
-            <li><strong>Capital</strong>: the money won't come</li>
-            <li><strong>Structural</strong>: the place won't fit it</li>
+            <li><strong>Regulatory</strong>: the rules won’t allow it</li>
+            <li><strong>Capital</strong>: the money won’t come</li>
+            <li><strong>Structural</strong>: the place won’t fit it</li>
             <li><strong>Cost-driven</strong>: the building costs too much</li>
           </ul>
-          <a href="/#framework" class="mono sidebar-card__link">Read the framework →</a>
+          <a href="/framework" class="mono sidebar-card__link">Read the framework →</a>
         </div>
 
         <div class="sidebar-card">
@@ -148,7 +148,7 @@ import SetbackDivider from '../components/SetbackDivider.astro';
 
   .sidebar-card {
     border: 1px solid var(--color-border);
-    border-radius: 4px;
+    border-radius: 0;
     padding: var(--space-5);
     background: var(--pure-paper);
   }
@@ -171,7 +171,7 @@ import SetbackDivider from '../components/SetbackDivider.astro';
   }
 
   .sidebar-card__list--plain a:hover {
-    color: var(--color-accent-deep);
+    color: var(--color-hover);
     text-decoration: underline;
     text-underline-offset: 3px;
   }

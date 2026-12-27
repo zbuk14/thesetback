@@ -92,14 +92,14 @@ const reachText = showReachValue ? `${reachLabel} ${pct(reach)}` : reachLabel;
     )
   }
 
-  <p class="mono gap-chart__caption">{caption}</p>
+  <p class="mono gap-chart__caption">{caption.replaceAll("'", '’')}</p>
 </div>
 
 <style>
   .gap-chart {
     background: var(--pure-paper);
     border: 1px solid var(--color-border);
-    border-radius: 4px;
+    border-radius: 0;
     padding: var(--space-6);
     /* Same space below as a table in report prose. */
     margin-bottom: var(--space-6);
@@ -114,7 +114,7 @@ const reachText = showReachValue ? `${reachLabel} ${pct(reach)}` : reachLabel;
   .gap-chart__endpoints {
     display: flex;
     justify-content: space-between;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.85rem;
     color: var(--ink);
     margin-bottom: var(--space-2);
@@ -123,7 +123,7 @@ const reachText = showReachValue ? `${reachLabel} ${pct(reach)}` : reachLabel;
   .gap-chart__bar {
     display: flex;
     height: 40px;
-    border-radius: 3px;
+    border-radius: 0;
     overflow: hidden;
   }
 
@@ -136,15 +136,7 @@ const reachText = showReachValue ? `${reachLabel} ${pct(reach)}` : reachLabel;
   }
 
   .gap-chart__segment--short {
-    background-image: repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 4px,
-      rgba(58, 107, 126, 0.35) 4px,
-      rgba(58, 107, 126, 0.35) 8px
-    );
-    border: 1.5px solid var(--ink);
-    margin-left: -1.5px;
+    background: var(--brick);
   }
 
   .gap-chart__labels {
@@ -227,8 +219,7 @@ const reachText = showReachValue ? `${reachLabel} ${pct(reach)}` : reachLabel;
   }
 
   .gap-chart__key--short::before {
-    border: 1.5px solid var(--ink);
-    box-sizing: border-box;
+    background: var(--brick);
   }
 
   @media (max-width: 640px) {
@@ -249,7 +240,7 @@ const reachText = showReachValue ? `${reachLabel} ${pct(reach)}` : reachLabel;
     margin-top: var(--space-5);
     padding-top: var(--space-4);
     border-top: 1px solid var(--color-border-soft);
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     color: var(--color-muted);
   }
 </style>

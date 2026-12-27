@@ -1,0 +1,348 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { gradedOn, gradingKey } from '../data/reportCard';
+---
+
+<BaseLayout
+  title="The Report Card"
+  description="Coming soon. The Report Card measures what each attempt to fix housing changed and gives it a grade from A to F."
+>
+  <section class="page">
+    <div class="container page__inner">
+      <div class="page__intro">
+        <h1 class="statement">The Report Card</h1>
+        <p class="page__lead">The past already ran the experiment.</p>
+        <p>
+          Cities have been trying to fix housing for decades. Before choosing
+          what to do next, we should know what happened last time.
+        </p>
+        <p>
+          The <a href="/reports">city reports</a> explain what is stopping
+          housing today. The Report Card studies what cities have already
+          tried, measures what changed, and grades it from A to F.
+        </p>
+      </div>
+
+      <div class="card">
+        <p class="card__stamp">Coming soon</p>
+
+        <p class="card__school">The Setback</p>
+        <dl class="card__fields">
+          <div><dt>Subject:</dt> <dd>Past housing fixes</dd></div>
+          <div><dt>Graded:</dt> <dd>A to F</dd></div>
+        </dl>
+
+        <p class="card__lead">Every fix we study answers the same five questions.</p>
+
+        <table class="card__table">
+          <thead>
+            <tr>
+              <th scope="col">What we look at</th>
+              <th scope="col">The question</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              gradedOn.map(({ criterion, question }) => (
+                <tr>
+                  <th scope="row">{criterion}</th>
+                  <td>{question}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Final grade</th>
+              <td>
+                <div class="card__final">
+                  <span>One letter for the whole attempt</span>
+                  <span class="card__scale">
+                    {gradingKey.map(({ grade }) => <span>{grade}</span>)}
+                  </span>
+                </div>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <h2 class="card__key-title">Grading key</h2>
+        <ol class="card__key">
+          {
+            gradingKey.map(({ grade, meaning }, i) => (
+              <li style={`--step: ${i}`}>
+                <span class="card__letter">{grade}</span> {meaning}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--home-space-top) var(--home-space-bottom);
+    overflow-x: clip; /* the stamp starts larger than a phone screen */
+  }
+
+  .page__inner {
+    display: grid;
+    gap: var(--space-9);
+  }
+
+  .page__intro {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .page__intro p {
+    color: var(--color-text-soft);
+  }
+
+  .page__intro .page__lead {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-wrap: balance;
+    color: var(--color-text);
+  }
+
+  .page__intro a {
+    color: var(--color-accent);
+    text-underline-offset: 3px;
+  }
+
+  .page__intro a:hover {
+    color: var(--color-hover);
+  }
+
+  .card {
+    position: relative;
+    padding: var(--space-5) var(--space-4);
+    border: 2px solid var(--ink);
+    background: var(--pure-paper);
+  }
+
+  .card__school {
+    padding-bottom: var(--space-4);
+    font-family: var(--font-wordmark);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  /* Sits over the empty top right corner of the card. */
+  .card__stamp {
+    position: absolute;
+    top: -1.4rem;
+    right: 0.5rem;
+    padding: 0.35em 0.6em;
+    border: 3px solid currentColor;
+    background: var(--pure-paper);
+    color: var(--brick);
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    transform: rotate(-6deg);
+    animation: stamp 320ms var(--ease-standard) 250ms backwards;
+  }
+
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: rotate(-12deg) scale(1.7);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card__stamp {
+      animation: none;
+    }
+  }
+
+  .card__fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    padding-block: var(--space-3);
+    border-block: 1px solid var(--ink);
+    font-family: var(--font-label);
+    font-size: 0.95rem;
+  }
+
+  .card__fields div {
+    display: flex;
+    gap: 0.35em;
+  }
+
+  .card__fields dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .card__lead {
+    margin-top: var(--space-5);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .card__table {
+    width: 100%;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .card__table thead th {
+    padding-block: var(--space-4) var(--space-2);
+    font-family: var(--font-label);
+    font-size: var(--text-label);
+    font-weight: 500;
+    text-align: left;
+    color: var(--color-text-soft);
+  }
+
+  .card__table :is(tbody, tfoot) tr {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .card__table :is(tbody, tfoot) :is(th, td) {
+    padding-block: var(--space-3);
+    text-align: left;
+  }
+
+  .card__table th {
+    padding-right: var(--space-5);
+    white-space: nowrap;
+  }
+
+  /* The question column takes all the width the labels leave. */
+  .card__table td {
+    width: 100%;
+  }
+
+  .card__table :is(tbody, tfoot) th {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  /* The final grade: heavier rules and type, with the whole scale shown. */
+  .card__table tfoot tr {
+    border-block: 3px solid var(--ink);
+  }
+
+  .card__table tfoot th {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .card__table tfoot td {
+    font-weight: 600;
+  }
+
+  .card__final {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .card__scale {
+    display: grid;
+    grid-template-columns: repeat(5, 1.2em);
+    justify-items: center;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--brick);
+  }
+
+  .card__key-title {
+    margin-top: var(--space-6);
+    font-size: 1.1rem;
+  }
+
+  .card__key {
+    margin-top: var(--space-2);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .card__key li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+
+  .card__letter {
+    width: 1.1em;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--brick);
+  }
+
+  /* Phones: each question sits under its label. */
+  @media (max-width: 639px) {
+    .card__table thead {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+
+    .card__table :is(tbody, tfoot) tr {
+      display: block;
+      padding-block: var(--space-3);
+    }
+
+    .card__table tbody tr:first-child {
+      border-top: 0;
+    }
+
+    .card__table :is(tbody, tfoot) :is(th, td) {
+      display: block;
+      padding: 0;
+    }
+
+    .card__scale {
+      width: 100%;
+      grid-template-columns: repeat(5, auto);
+      justify-content: space-between;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .card {
+      padding: var(--space-6);
+    }
+
+    /* The setback: each grade steps in from the one above. */
+    .card__key li {
+      margin-left: calc(var(--step) * var(--setback-step) / 2);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .page__inner {
+      grid-template-columns: 1fr 1.9fr;
+    }
+
+    /* Stays beside the card while it scrolls, below the 72px nav. */
+    .page__intro {
+      position: sticky;
+      top: calc(72px + var(--home-space-top));
+      align-self: start;
+    }
+  }
+</style>

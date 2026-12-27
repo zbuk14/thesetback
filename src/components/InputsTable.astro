@@ -159,7 +159,7 @@ const lines = rows.map((row) => {
   .inputs-table {
     margin-bottom: var(--space-6);
     border: 1px solid var(--color-border);
-    border-radius: 4px;
+    border-radius: 0;
     background: var(--pure-paper);
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -183,10 +183,8 @@ const lines = rows.map((row) => {
 
   .inputs-table .inputs th {
     text-align: left;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    font-family: var(--font-label);
+    font-size: 0.8rem;
     color: var(--color-muted);
     padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--color-border);
@@ -216,7 +214,7 @@ const lines = rows.map((row) => {
   .inputs-table .inputs th.num,
   .inputs-table .inputs td.num {
     text-align: right;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-variant-numeric: tabular-nums;
   }
 
@@ -239,7 +237,7 @@ const lines = rows.map((row) => {
   }
 
   .inputs-table .inputs td a:hover {
-    color: var(--accent);
-    text-decoration-color: var(--accent);
+    color: var(--color-hover);
+    text-decoration-color: var(--color-hover);
   }
 </style>

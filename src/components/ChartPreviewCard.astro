@@ -56,7 +56,7 @@ const benchCenter = plotX0 + 2.5 * slotWidth;
 
 const dcRoc = dcData.outputs.return_on_cost * 100;
 const dcRequired = dcData.outputs.required_return * 100;
-const dcGapBps = dcData.outputs.gap_bps;
+const dcGapPoints = (dcData.outputs.gap_bps / 100).toFixed(2);
 const dcColor = CONSTRAINT_COLOR_VARS.regulatory;
 const dcTop = yFor(dcRoc);
 const dcReqY = yFor(dcRequired);
@@ -68,7 +68,7 @@ const benchTop = yFor(benchmarkRoc);
 const benchReqY = yFor(benchmarkRequired);
 ---
 
-<div class="chart-preview" data-reveal>
+<div class="chart-preview">
   <p class="mono chart-preview__label">One measure of the constraint</p>
   <p class="chart-preview__title">Return on cost</p>
 
@@ -90,14 +90,14 @@ const benchReqY = yFor(benchmarkRequired);
     aria-label={`Washington D.C. return on cost ${formatPct(dcRoc, 2)} against a required return of ${formatPct(
       dcRequired,
       2
-    )}, a shortfall of ${dcGapBps} basis points. Benchmark return on cost ${formatPct(
+    )}, a shortfall of ${dcGapPoints} points. Benchmark return on cost ${formatPct(
       benchmarkRoc,
       1
     )} against a required return of ${formatPct(benchmarkRequired, 2)}, which it clears.`}
   >
     <defs>
       <pattern id="preview-hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-        <line x1="0" y1="0" x2="0" y2="6" stroke={dcColor} stroke-width="2" opacity="0.4" />
+        <line x1="0" y1="0" x2="0" y2="6" stroke="var(--brick)" stroke-width="3" />
       </pattern>
     </defs>
 
@@ -140,7 +140,7 @@ const benchReqY = yFor(benchmarkRequired);
       fill="url(#preview-hatch)"
     />
     <line x1={dcCenter - barWidth / 2} x2={dcCenter + barWidth / 2} y1={dcReqY} y2={dcReqY} class="chart-preview__cap" />
-    <text x={dcCenter} y={dcTop - 8} class="chart-preview__value-label" text-anchor="middle">
+    <text x={dcCenter} y={dcTop + 20} class="chart-preview__value-label chart-preview__value-label--on-bar" text-anchor="middle">
       {formatPct(dcRoc, 2)}
     </text>
     <text x={dcCenter} y={dcReqY - 8} class="chart-preview__req-label" text-anchor="middle">
@@ -150,7 +150,7 @@ const benchReqY = yFor(benchmarkRequired);
       Washington, D.C.
     </text>
     <text x={dcCenter} y={plotY1 + 34} class="chart-preview__gap-label" text-anchor="middle">
-      −{dcGapBps} bps
+      {dcGapPoints} points short
     </text>
 
     <rect
@@ -183,7 +183,7 @@ const benchReqY = yFor(benchmarkRequired);
       build. The number alone means little. What matters is how it compares to the rate that
       finished buildings of the same type actually trade at. That difference is the value a
       developer creates by building rather than buying. Ground-up apartments generally need at
-      least 1.25 percentage points of cushion to attract investors. So each city's threshold here
+      least 1.25 percentage points of cushion to attract investors. So each city’s threshold here
       is the rate its finished buildings trade at, plus 1.25 points. The hatched area is how far
       short each city falls. Below the line, the money goes somewhere else. The baseline on the
       right is the same building with none of the frictions this publication studies: cheap land,
@@ -196,22 +196,17 @@ const benchReqY = yFor(benchmarkRequired);
 
 <style>
   .chart-preview {
-    background: var(--pure-paper);
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-    padding: var(--space-6);
     width: 100%;
   }
 
   .chart-preview__label {
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 0.8rem;
     color: var(--color-muted);
   }
 
   .chart-preview__title {
     font-family: var(--font-display);
+    font-weight: 600;
     font-size: 1.4rem;
     margin-top: var(--space-1);
     margin-bottom: var(--space-5);
@@ -229,9 +224,7 @@ const benchReqY = yFor(benchmarkRequired);
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
-    font-size: 0.7rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: 0.8rem;
     color: var(--color-muted);
   }
 
@@ -264,7 +257,7 @@ const benchReqY = yFor(benchmarkRequired);
   }
 
   .chart-preview__axis-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 10px;
     fill: var(--color-muted);
     dominant-baseline: middle;
@@ -292,10 +285,14 @@ const benchReqY = yFor(benchmarkRequired);
   }
 
   .chart-preview__value-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 12px;
     font-weight: 500;
     fill: var(--ink);
+  }
+
+  .chart-preview__value-label--on-bar {
+    fill: var(--paper);
   }
 
   .chart-preview__value-label--muted {
@@ -304,13 +301,13 @@ const benchReqY = yFor(benchmarkRequired);
   }
 
   .chart-preview__req-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 10px;
     fill: var(--ink);
   }
 
   .chart-preview__bar-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 11px;
     fill: var(--color-text);
   }
@@ -320,7 +317,7 @@ const benchReqY = yFor(benchmarkRequired);
   }
 
   .chart-preview__gap-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 10px;
     fill: var(--color-muted);
   }
@@ -336,8 +333,7 @@ const benchReqY = yFor(benchmarkRequired);
   }
 
   .chart-preview__explainer-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.06em;
+    font-size: 0.8rem;
     color: var(--color-muted);
     margin-bottom: var(--space-2);
   }

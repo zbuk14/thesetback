@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets';
+import { getLatestReport } from '../lib/reports';
+import { getCityReturns } from '../lib/cityReturns';
+
+const latest = await getLatestReport();
+const date = latest?.publishDate?.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const keyNumber = latest && `${Math.round(getCityReturns(latest.city).valueToCost * 100)}%`;
+---
+
+{
+  latest && (
+    <a class="latest" href={latest.href}>
+      <div class="latest__photo">
+        {latest.heroImage && (
+          <Image
+            src={latest.heroImage}
+            alt={latest.heroImageAlt ?? latest.city}
+            widths={[600, 1000, 1600]}
+            sizes="(min-width: 900px) 50vw, 100vw"
+            style={latest.heroImagePosition && `object-position: ${latest.heroImagePosition}`}
+          />
+        )}
+      </div>
+
+      <div class="latest__text">
+        <p class="latest__meta">Latest report: {latest.city}, {date}</p>
+        <h2 class="latest__title">{latest.title}</h2>
+        <p class="latest__summary">{latest.summary}</p>
+        <p class="latest__number tabular">{keyNumber}</p>
+        <p class="latest__number-label">What the finished building is worth, as a share of its cost</p>
+        <p class="latest__more">
+          Read the report <span class="latest__arrow" aria-hidden="true">→</span>
+        </p>
+      </div>
+    </a>
+  )
+}
+
+<style>
+  .latest {
+    display: grid;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+  }
+
+  .latest:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .latest__photo {
+    position: relative;
+    overflow: hidden;
+    min-height: 16rem;
+  }
+
+  .latest__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms var(--ease-standard);
+  }
+
+  .latest:hover .latest__photo img {
+    transform: scale(1.03);
+  }
+
+  .latest__text {
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
+
+  .latest__meta,
+  .latest__more {
+    font-family: var(--font-label);
+    font-size: 0.95rem;
+  }
+
+  .latest__title {
+    margin-top: var(--space-3);
+    font-size: var(--latest-title-size);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  .latest__summary {
+    margin-top: var(--space-3);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    opacity: 0.85;
+  }
+
+  .latest__number {
+    margin-top: var(--space-8);
+    margin-left: -0.04em; /* lines the big digit up with the text */
+    font-family: var(--font-display);
+    font-size: var(--latest-number-size);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.8;
+  }
+
+  .latest__number-label {
+    margin-top: var(--space-5);
+    max-width: 20rem;
+    line-height: 1.4;
+  }
+
+  .latest__more {
+    margin-top: var(--space-6);
+    font-weight: 600;
+  }
+
+  .latest__arrow {
+    display: inline-block;
+    transition: transform var(--duration-standard) var(--ease-standard);
+  }
+
+  .latest:hover .latest__arrow {
+    transform: translateX(8px);
+  }
+
+  @media (min-width: 900px) {
+    .latest {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .latest__text {
+      padding: var(--space-9) max(var(--space-6), (100vw - var(--width-page)) / 2 + var(--space-6)) var(--space-9)
+        var(--space-9);
+    }
+  }
+</style>

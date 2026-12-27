@@ -3,6 +3,35 @@
 --------------------------------------------------------------- */
 
 :root {
+  /* ---- Homepage and Report Card: start here to experiment ----
+     clamp(phone size, how fast it grows, laptop size) */
+
+  /* Type */
+  --statement-size: clamp(2.1rem, 1.5rem + 2.1vw, 3.5rem); /* page headline */
+  --statement-text-size: clamp(1.1rem, 1.05rem + 0.2vw, 1.25rem); /* text beside it */
+  --bar-number-size: clamp(1.25rem, 0.9rem + 1.3vw, 2.1rem); /* percentages on the bars */
+  --latest-title-size: clamp(1.9rem, 1.3rem + 2vw, 3rem);
+  --latest-number-size: clamp(5.5rem, 3.5rem + 7vw, 10rem); /* the one huge number */
+
+  /* The setback: how far each block steps in from the one above (desktop) */
+  --setback-step: 3.5rem;
+
+  /* Bars */
+  --bar-height: clamp(2.75rem, 2.2rem + 1.6vw, 3.75rem);
+  --bar-gap: 0.75rem;
+
+  /* White space between sections */
+  --home-space-top: clamp(2.25rem, 6vh, 4rem); /* nav to headline */
+  --home-space-middle: clamp(2.5rem, 6vh, 4rem); /* headline to bars */
+  --home-space-bottom: clamp(4rem, 11vh, 7rem); /* bars to latest report */
+
+  /* ---- Type sizes, whole site ---- */
+  --text-h1: clamp(2.5rem, 2rem + 2.2vw, 4rem);
+  --text-h2: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);
+  --text-h3: clamp(1.3rem, 1.2rem + 0.4vw, 1.6rem);
+  --text-standfirst: 1.2rem; /* intro paragraph on inner pages */
+  --text-label: 0.85rem; /* small labels */
+
   /* Palette */
   --ink: #1b2431;
   --soft-ink: #3f4b5b;
@@ -13,6 +42,7 @@
   --accent: #3a6b7e;
   --deep-accent: #2b5060;
   --muted: #6b7686;
+  --brick: #c8452d; /* loud accent: chart gaps, grade marks and hover states only */
 
   /* Constraint-type coding, used only in charts — kept within the
      publication's earth-and-ink register rather than a bright category
@@ -32,11 +62,13 @@
   --color-accent: var(--accent);
   --color-accent-deep: var(--deep-accent);
   --color-muted: var(--muted);
+  --color-hover: var(--brick);
 
   /* Type */
-  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif; /* headlines, numbers */
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  --font-label: 'Archivo', ui-sans-serif, system-ui, sans-serif; /* nav, small labels */
+  --font-wordmark: 'Fraunces', ui-serif, Georgia, serif; /* "The Setback" only */
 
   --body-size: 17px;
   --body-leading: 1.65;
@@ -96,6 +128,10 @@ html {
 }
 
 body {
+  /* Keeps the footer at the bottom on short pages. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
@@ -104,6 +140,10 @@ body {
   line-height: var(--body-leading);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1;
 }
 
 img,
@@ -152,7 +192,7 @@ table {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 a:focus-visible,
@@ -170,24 +210,24 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   color: var(--color-text);
 }
 
 h1 {
-  font-size: clamp(2.5rem, 2rem + 2.2vw, 4rem);
-  line-height: 1.06;
-  font-weight: 500;
+  font-size: var(--text-h1);
+  line-height: 1.04;
+  font-weight: 700;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);
-  line-height: 1.14;
-  font-weight: 500;
+  font-size: var(--text-h2);
+  line-height: 1.12;
+  font-weight: 700;
 }
 
 h3 {
-  font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.6rem);
+  font-size: var(--text-h3);
   line-height: 1.25;
   font-weight: 600;
 }
@@ -203,11 +243,9 @@ p {
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--color-accent-deep);
 }
 
@@ -217,29 +255,52 @@ p {
 }
 
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
 }
 
 .label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
   color: var(--color-muted);
 }
 
 .standfirst {
   font-family: var(--font-body);
-  font-size: 1.2rem;
+  font-size: var(--text-standfirst);
   line-height: 1.55;
   color: var(--color-text-soft);
   max-width: var(--width-measure);
 }
 
-.dropcap {
-  font-family: var(--font-display);
-  font-style: italic;
-  color: var(--color-accent-deep);
+/* Aligned figures wherever numbers are read or compared. Not on running
+   text: Inter's tabular setting also stretches the hyphens. */
+h1,
+h2,
+h3,
+table,
+dl,
+input,
+output,
+svg,
+.mono,
+.label,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Page headline, shared by the homepage and /report-card.
+   Sizes and spacing are variables at the top of this file. */
+.statement {
+  font-size: var(--statement-size);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.statement-text {
+  font-size: var(--statement-text-size);
+  line-height: 1.5;
+  color: var(--color-text-soft);
 }
 
 /* ---------------------------------------------------------------
@@ -302,7 +363,7 @@ p {
   background: var(--ink);
   color: var(--paper);
   padding: var(--space-3) var(--space-4);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.8rem;
   z-index: 100;
   transition: top var(--duration-standard) var(--ease-standard);
@@ -321,13 +382,11 @@ p {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   padding: var(--space-3) var(--space-5);
   border: 1px solid var(--color-text);
-  border-radius: 2px;
+  border-radius: 0;
   text-decoration: none;
   cursor: pointer;
   background: transparent;
@@ -343,8 +402,8 @@ p {
 }
 
 .btn-primary:hover {
-  background: var(--deep-accent);
-  border-color: var(--deep-accent);
+  background: var(--color-hover);
+  border-color: var(--color-hover);
 }
 
 .btn-ghost {
@@ -375,13 +434,11 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-label);
+  font-size: 0.8rem;
   padding: 0.3em 0.6em;
   border: 1px solid currentColor;
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 .status-tag::before {
@@ -413,10 +470,9 @@ p {
    citations, figures — that still needs real backing before publication.
    Not styled to disappear; it should be impossible to miss while editing. */
 .pending-flag {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.85em;
   font-weight: 500;
-  letter-spacing: 0.02em;
   color: #9a6b2c;
 }
 

@@ -1,0 +1,200 @@
+---
+import { getPublishedReports } from '../lib/reports';
+import { getCityReturns } from '../lib/cityReturns';
+
+const rows = (await getPublishedReports()).map((report) => ({
+  city: report.data.city,
+  href: `/reports/${report.slug}`,
+  ...getCityReturns(report.data.city),
+}));
+
+// One scale for every bar: the highest bar to clear fills the track.
+const scaleMax = Math.max(...rows.map((r) => r.needs));
+const width = (value: number) => `${(value / scaleMax) * 100}%`;
+const pct = (value: number) => `${(value * 100).toFixed(2)}%`;
+---
+
+<section class="numbers" aria-labelledby="numbers-caption">
+  <div class="container">
+    <div class="numbers__head">
+      <p id="numbers-caption" class="numbers__caption">
+        What a new apartment building earns each year, as a share of what it
+        cost to build, against what investors need.
+      </p>
+      <p class="numbers__key" aria-hidden="true">
+        <span class="numbers__key-earns">Earns</span>
+        <span class="numbers__key-gap">Gap to what investors need</span>
+      </p>
+    </div>
+
+    <ol class="numbers__rows tabular" style={`--steps: ${rows.length - 1}`}>
+      {
+        rows.map((row, i) => (
+          <li style={`--step: ${i}`}>
+            <a
+              class="city-row"
+              href={row.href}
+              aria-label={`${row.city}: earns ${pct(row.earns)}, needs ${pct(row.needs)}. Read the report.`}
+            >
+              <span class="city-row__name">{row.city}</span>
+              <span class="city-row__track">
+                <span class="city-row__bar" style={`width: ${width(row.needs)}`}>
+                  <span class="city-row__earns" style={`width: ${(row.earns / row.needs) * 100}%`}>
+                    {pct(row.earns)}
+                  </span>
+                </span>
+                <span class="city-row__needs">{pct(row.needs)}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .numbers {
+    padding-bottom: var(--home-space-bottom);
+  }
+
+  .numbers__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-3) var(--space-8);
+    margin-bottom: var(--space-5);
+  }
+
+  .numbers__caption {
+    max-width: 34rem;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--color-text-soft);
+  }
+
+  .numbers__key {
+    display: flex;
+    gap: var(--space-5);
+    font-family: var(--font-label);
+    font-size: var(--text-label);
+  }
+
+  .numbers__key span::before {
+    content: '';
+    display: inline-block;
+    width: 0.75em;
+    height: 0.75em;
+    margin-right: 0.45em;
+    background: var(--accent);
+  }
+
+  .numbers__key .numbers__key-gap::before {
+    background: var(--brick);
+  }
+
+  .numbers__rows {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .city-row {
+    display: grid;
+    gap: var(--space-1);
+    text-decoration: none;
+  }
+
+  .city-row__name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .city-row:hover .city-row__name {
+    color: var(--color-hover);
+  }
+
+  /* The bar scales against this box, so the padding on the right leaves
+     room for the number after the longest bar without changing the scale. */
+  .city-row__track {
+    display: flex;
+    align-items: center;
+    padding-right: calc(var(--bar-number-size) * 3.3);
+    font-family: var(--font-display);
+    font-size: var(--bar-number-size);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .city-row__bar {
+    flex: none;
+    height: var(--bar-height);
+    background: var(--brick);
+    clip-path: inset(0);
+    transition: clip-path 800ms var(--ease-standard);
+  }
+
+  /* Set by the script below until the row is on screen. */
+  .city-row.is-waiting .city-row__bar {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .city-row__earns {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-left: 0.4em;
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  .city-row__needs {
+    margin-left: 0.4em;
+  }
+
+  /* Every row is the same width and starts one step further in, so the bars
+     keep one scale while the left edge climbs like the logo. */
+  @media (min-width: 900px) {
+    .numbers__rows {
+      gap: var(--bar-gap);
+    }
+
+    .numbers__rows li {
+      width: calc(100% - var(--steps) * var(--setback-step));
+      margin-left: calc(var(--step) * var(--setback-step));
+    }
+
+    .city-row {
+      grid-template-columns: 10.5rem 1fr;
+      align-items: center;
+    }
+  }
+</style>
+
+<script>
+  // Bars grow once, the first time each row scrolls into view. Without
+  // JavaScript, or with reduced motion, they are simply there.
+  document.addEventListener('astro:page-load', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          target.classList.remove('is-waiting');
+          observer.unobserve(target);
+        }
+      },
+      { threshold: 0.6 }
+    );
+
+    document.querySelectorAll('.city-row').forEach((row) => {
+      row.classList.add('is-waiting');
+      observer.observe(row);
+    });
+  });
+</script>

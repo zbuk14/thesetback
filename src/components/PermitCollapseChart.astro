@@ -86,7 +86,7 @@ const bars = years.map((year, i) => {
   .permit-chart {
     background: var(--pure-paper);
     border: 1px solid var(--color-border);
-    border-radius: 4px;
+    border-radius: 0;
     padding: var(--space-6);
   }
 
@@ -119,13 +119,13 @@ const bars = years.map((year, i) => {
   }
 
   .permit-chart__value-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 13px;
     fill: var(--color-text);
   }
 
   .permit-chart__year-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 12px;
     fill: var(--color-muted);
   }
@@ -134,7 +134,7 @@ const bars = years.map((year, i) => {
     margin-top: var(--space-5);
     padding-top: var(--space-4);
     border-top: 1px solid var(--color-border-soft);
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     color: var(--color-muted);
   }
 </style>

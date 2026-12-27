@@ -14,20 +14,31 @@ same 40-unit development model.
 These have each been violated and re-requested at least once. Don't
 reintroduce them without being asked.
 
-- **Flush left, no exceptions.** Headlines, standfirsts, buttons, section
-  headings — everything shares the same left edge as the rest of the page.
-  No progressive indent, no staggered/stepped text layout, no centered
-  headlines. The setback motif (the stepped path) lives in exactly two
-  places: the logo mark (`SetbackMark.astro`) and the section divider
-  (`SetbackDivider.astro`). It does not appear in typography, layout, or
-  anywhere else. If a design idea for a page depends on stepping the text
-  itself, that idea has already been tried and rejected — ask before
-  redoing it.
+- **Flush left by default.** Headlines, body text, buttons and section
+  headings share the page's left edge. No centered headlines. The setback
+  motif (each block stepping in from the one above, `--setback-step` in
+  `global.css`) is used as layout in exactly two places, at Zachary's
+  request: the homepage city rows (`CityNumbers.astro`) and the grading key
+  on `/report-card`. Desktop only. It also appears in the logo mark and the
+  section divider. Don't add it anywhere else without asking.
+- **Type and color.** Archivo for headlines, numbers, nav and labels
+  (sentence case, no wide-spaced caps). Inter for body. Fraunces only for
+  "The Setback" wordmark. Brick `#c8452d` only for the gap in charts, grade
+  marks and hover states. No rounded cards, shadows, gradients or icon sets.
+- **Homepage numbers are never typed in.** City rows and the latest report's
+  key number come from `src/lib/cityReturns.ts` (the calculator's model). A
+  missing figure stops the build.
+- **The Report Card covers real past policies**, not model estimates from
+  the city reports. Don't put pro forma results on `/report-card`. Its table
+  and grading key text live in `src/data/reportCard.ts`.
 - **Restrained editorial register.** This reads as a research journal, not
   a startup landing page or advocacy site. Boldness comes from type scale,
   contrast, and structure — not color, gimmick, or motion. If a device
   reads as clever before it reads as informative, cut it.
-- **No decorative motion.** Default to no animation. What's allowed:
+- **No decorative motion.** Default to no animation. Approved exceptions:
+  homepage bars grow once on scroll, the report card stamp lands once on
+  load, and the latest report's photo and arrow move on hover. Otherwise
+  allowed:
   a quiet fade-and-rise on scroll entry (`[data-reveal]`, small distance,
   ~200–300ms, ease-out), quiet hover/focus states, a plain crossfade for
   state changes, and Astro View Transitions (opacity-only, ~200ms). Not
@@ -58,11 +69,11 @@ reintroduce them without being asked.
   was removed from the homepage hero because it's built on the same
   unsourced data above, and shouldn't be the first thing a reader
   encounters — a reader has no way to tell a placeholder figure from a
-  researched one at a glance. It now lives in its own full-width section
-  below the framework (`#model` in `index.astro`), under a heading that
-  frames it as one measure among several, not the site's central claim.
-  The hero is headline, standfirst, and buttons only. Reconsider giving
-  the chart hero-level prominence once city data is actually sourced —
+  researched one at a glance. It now lives on `/framework`, below the
+  framework, under a heading that frames it as one measure among several,
+  not the site's central claim. The homepage holds the mission
+  statement, the city rows and the latest report. Reconsider giving the chart homepage
+  prominence once city data is actually sourced —
   not before, and not without being asked.
 
 ## Sourcing architecture
@@ -192,7 +203,7 @@ still a placeholder today:
 ## Planned work — do not build yet
 
 - **Shortfall decomposition (successor to the return-on-cost bar chart).**
-  The homepage chart (`ChartPreviewCard.astro`, `ReturnOnCostChart.tsx`)
+  The `/framework` chart (`ChartPreviewCard.astro`, `ReturnOnCostChart.tsx`)
   is still an interim visual for the five unsourced cities. It shows
   severity — how far each city falls below the required return — but not
   causation, so it doesn't actually demonstrate the publication's thesis
