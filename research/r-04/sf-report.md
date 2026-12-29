@@ -2,7 +2,7 @@
 code: R-04
 city: San Francisco
 title: San Francisco
-dek: A finished apartment building is worth less than it costs to build, even on free land.
+dek: Rents are soaring. A new apartment building still costs more than it is worth.
 constraint: Cost-driven
 author: Zachary Boukkouri
 status: Draft
@@ -16,7 +16,7 @@ heroAlt: "Dense low-rise blocks in front of the downtown San Francisco skyline, 
 
 San Francisco covers [47 square miles](https://www.census.gov/quickfacts/fact/table/sanfranciscocitycalifornia/LND110220) at the tip of a peninsula. About [a fifth of its land](https://tpl.org/city/san-francisco-california) is parkland, and very little of the rest is empty. Most growing cities add homes at the edge, where a builder can buy a field. San Francisco has to add them inside the city it already has.
 
-That makes land the obvious suspect. The numbers point somewhere else. New apartments fail here because they cost more to build than they are worth when finished, and that stays true when the land is free.
+That makes land the obvious suspect. The numbers point somewhere else. New apartments fail here because they cost more to build than they are worth when finished. Land is only about a tenth of that cost.
 
 ## 02 Supply Scorecard
 
